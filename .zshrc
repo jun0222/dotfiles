@@ -34,6 +34,9 @@ ae() {
 # 関数実行時に定義を表示するヘルパー
 _fd() { printf '\e[32m%s\e[0m\n' "$(functions $1)"; }
 
+
+ae claude "~/.local/bin/claude"
+
 # ---------------------------------------------------------------------
 # Git（エイリアス）
 # ---------------------------------------------------------------------
@@ -138,6 +141,8 @@ ae cdd "cd ~/Desktop"
 ae desktop "~/Desktop"
 ae cddow "~/Downloads"
 ae cdp "cd ~/Desktop/products-202403-/"
+ae pwd "print -r -- \"${PWD/#$HOME/~}\""
+ae pwdcopy "print -rn -- \"\${PWD/#\$HOME/~}\" | pbcopy"
 
 # ---------------------------------------------------------------------
 # ファイル操作 / ユーティリティ
@@ -353,3 +358,7 @@ echowrap(){
     fi
     echo "=== $1 ==="
 }
+
+
+export PATH="$HOME/.nodenv/bin:$PATH"
+eval "$(nodenv init -)"
